@@ -6,9 +6,11 @@
 > **one SD card ≥ 16 GB + a card reader + SSH access**.
 
 ## Why
-The SV08's 8 GB eMMC is soldered on the mainboard. Most guides assume you pull it and
-write it in a USB adapter. You don't have to: the board can boot from SD, which means
-the running Linux can read and rewrite the eMMC directly.
+The SV08's 8 GB eMMC sits in a socketed connector on the mainboard — pop it out and it
+goes straight into an eMMC-USB reader (Gad's original flash route; see `notes/checksums.md`
+workflow). **But you don't even need that:** the board can boot from SD, which means the
+running Linux can read and rewrite the eMMC in place. Two valid routes — pick whichever
+hardware you have.
 
 ## The plan
 1. Prove the image works from SD first (printer fully operational from SD).
