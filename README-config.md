@@ -148,7 +148,6 @@ Same two-phase START_PRINT state machine ('Prepare' → 'Start') that survives i
 NOTE for the colors finalization: LCD_ORANGE/RED/GREEN wiring lives HERE, disabled — restore it into the active macro set rather than reinventing.
 
 Remaining loose files: `config-20261009-094101.zip` + `gcodes-20241020-154310.zip` — old config/gcode backups.
-Full eMMC backup image: `/mnt/Work/sovol_sv08_work_in progress/gad_sovol.img` (+.xz), clean install, gcode dir `/home/sv08/printer_data/gcodes` (empty, Klipper via kiauh under /home/sv08).
 
 ## 2026-12-02 eMMC RESIZE — DONE (boot verified on printer)
 Goal: shrink 1 GiB boot partition to 256 MiB, give the reclaimed space to root. Two failed attempts taught the real procedure.
@@ -308,16 +307,6 @@ The pin boots HIGH by default (value: 1) → beeper on constantly. Changed to 0 
 - Gad's hypothesis: 0.75 = pin plunger depression before switch fires (constant cancels in formula) — consistent; alternative (disk-material trigger-height delta) also self-corrects at the corner. Either way the two readings correct each other; 0.75 is the only hand-baked constant.
 - `QUERY_PROBE1` (registered by probe_pressure.py) polls pin state live: `probe: open / TRIGGERED`. Tomorrow's paper test: microstep Z, poll between steps → Z_contact vs Z_trigger gap = the real internalendstopoffset for this machine.
 - Web search for the exact Sovol probe part/teardown: no identifies. Known from Rappetor/Sovol-SV08-Mainline: probe_pressure.py + z_offset_calibration.py are custom klippy extras; hardware = plain binary endstop input on ^!PE12 (pullup+inverted). Magnet + caliper test on the disk tomorrow gives material/height truth.
-
-## 2026-12-03 — TOMORROW'S TEST PLAN (printer OFF, Gad sleeping)
-1. Power on → SSH ok (sv08@192.168.7.121).
-2. Grep deployed probe_homing_leveling.cfg for internalendstopoffset / [probe_pressure] z_offset (line 21 = 0).
-3. QUERY_PROBE1 sanity: rest = open; finger-press disk = TRIGGERED.
-4. Paper test at disk: microstep Z (0.025/0.005), QUERY_PROBE1 between steps → Z_contact vs Z_trigger gap = real plunger-travel constant vs factory 0.75.
-5. CALIBRATION_ZOFFSET run → CAPTURE console lines probe_pressure_z / probe_z / Diff / Config Manual Adjust / Total. Healthy = Diff≈0.75, Total≈2.210. Tonight's back-solve: Diff≈−2.9 (something ~3.6mm off).
-6. Fix per evidence: if pin-gap ≠0.75 → internalendstopoffset=<measured>; else if probe reading lies over disk → offsetadjust; never both, never double-compensate.
-7. SAVE_CONFIG warning: check printer.cfg z_offset seed state after any save (Gad re-seeded 2.210 on 2026-12-02).
-- Plan B reference cloned to `/mnt/Work/sovol_sv08_work_in progress/eddy-ng/` (vvuk/eddy-ng, shallow) — BTT/Sovol eddy probe + nozzle tap; replaces pressure-disk chain; needs sensor firmware flash. SV08 proven in Sovol Discord eddy-ng forum + Rappetor repo PRs #231/#267.
 
 ## 2026-12-03: Z-offset bug SOLVED — root cause + fix (closes #6)
 
