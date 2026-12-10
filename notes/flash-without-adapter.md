@@ -1,9 +1,8 @@
 # Flash the SV08 eMMC without a USB adapter (SD-card route)
 
-> Based on the method proven by the community in
-> [Rappetor/Sovol-SV08-Mainline issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93) (2024) —
-> no Makerbase MKS EMMC-ADAPTER or eMMC-to-microSD adapter needed. Only an ST-Link V2
-> (if you ever need to reflash the MCU) is not even required for this: what you need is
+> I (Gad) wrote this method in 2024 — originally posted in
+> [Rappetor/Sovol-SV08-Mainline issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93).
+> No Makerbase MKS EMMC-ADAPTER or eMMC-to-microSD adapter needed: what you need is
 > **one SD card ≥ 16 GB + a card reader + SSH access**.
 
 ## Why
@@ -78,7 +77,7 @@ Moonraker/Mainsail up on `http://<printer-ip>/`.
 - Keep the gz backup until you're happy. It compresses ~8 GB → ~1.7 GB.
 
 ## Credits
-Method described by the SV08 mainline community in
-[issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93) — thanks to the
-original poster. Reused here with the image-specific details (partition layout, image
-name, `--long=31` decompress flag).
+Original method written by me (Gad), 2024, in
+[issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93).
+Adapted here with image-specific details (partition layout, image name,
+`--long=31` decompress flag).

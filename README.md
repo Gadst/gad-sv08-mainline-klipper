@@ -28,7 +28,7 @@ README-config.md full walkthrough of every config file — what it does, what I 
 **Two routes:**
 
 - **USB eMMC adapter** (pull the chip): decompress the release asset (`zstd -d --long=31 file.img.zst` — ALWAYS use `--long=31`), flash to eMMC/SD with Raspberry Pi Imager / balenaEtcher / `dd`, verify sha256 before flashing (see `notes/`).
-- **No adapter? Boot-from-SD route:** read & rewrite the eMMC from the running printer over SSH — full walkthrough in [`notes/flash-without-adapter.md`](notes/flash-without-adapter.md), based on the method proven in [Rappetor's issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93).
+- **No adapter? Boot-from-SD route:** read & rewrite the eMMC from the running printer over SSH — full walkthrough in [`notes/flash-without-adapter.md`](notes/flash-without-adapter.md), my own method, first posted in [Rappetor's issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93) back in 2024.
 
 4. Stock accounts: `root` has a default password from the Sovol image; create your own user and change/disable root before anything else.
 
