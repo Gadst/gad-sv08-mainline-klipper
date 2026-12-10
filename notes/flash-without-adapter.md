@@ -1,5 +1,7 @@
 # Flash the SV08 eMMC without a USB adapter (SD-card route)
 
+> Canonical standalone guide: [Gadst/sv08-flash-emmc-without-adapter](https://github.com/Gadst/sv08-flash-emmc-without-adapter) — this copy is a mirror for image-repo readers.
+
 > I (Gad) wrote this method in 2024 — originally posted in
 > [Rappetor/Sovol-SV08-Mainline issue #93](https://github.com/Rappetor/Sovol-SV08-Mainline/issues/93).
 > No Makerbase MKS EMMC-ADAPTER or eMMC-to-microSD adapter needed: what you need is
