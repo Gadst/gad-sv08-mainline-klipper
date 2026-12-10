@@ -1,0 +1,21 @@
+License sources / attribution for this repository
+=================================================
+
+py/klippy/extras/probe_pressure.py
+py/klippy/extras/z_offset_calibration.py
+  Source:    [Rappetor/Sovol-SV08-Mainline](https://github.com/Rappetor/Sovol-SV08-Mainline)
+  License:   GNU GPL-3.0 (upstream repo license, verified via GitHub API)
+  Upstream of Klipper GPL-3.0 code by Kevin O'Connor <kevin@koconnor.net>
+  Full text: [GNU GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+
+config/ (Klipper cfg files)
+  Portions: Rappetor/Sovol-SV08-Mainline (GPL-3.0)
+  Portions: Sovol SV08 factory config (GPL-3.0 lineage)
+  Portions: Alex Zellner's mainsail macros (GPL-3.0, vendored unchanged)
+  Note:     Klipper config files express hardware settings; license applies to
+            the creative text, not to your printer's parameters.
+
+Image
+  Derived from Sovol SV08 mainline image (Armbian-based, GPLv2 kernel/build).
+  Sovol SV08 hardware & DTB (sun50i-h616-sovol-sv08.dtb): GPL-2.0 lineage.
+  Full GPL-2.0 text: [GNU GPL-2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)

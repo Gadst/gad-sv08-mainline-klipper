@@ -1,0 +1,6 @@
+# Release asset checksums — verify BEFORE flashing (sha256sum <file>)
+# The .img.zst is the only published file; the .img line is the uncompressed
+# result after `zstd -d --long=31` (useful if you want to verify after decompress).
+
+sovol-sv08-mainline-klipper-debian13-kernel6.18.img.zst  97047161f58569118afb5d8ec31fcd14083ca3b6a15bcc0753e65ec2a68f3faa
+sovol-sv08-mainline-klipper-debian13-kernel6.18.img      ec79df7c4f09e8968d83dee0b7507355e395e617f958a090bfe6213ac06ef9c0
